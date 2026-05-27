@@ -73,4 +73,4 @@ git push -u origin main
 ```
 
 ---
-Made with ❤️ for Beginners.
+Made with  for Beginners.
