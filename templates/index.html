@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 House Price Prediction</h1>
+        <p class="subtitle">Enter the details below to predict the price of your dream house.</p>
+        
+        <div class="card">
+            <form action="/predict" method="post">
+                <div class="form-group">
+                    <label for="area">Area (sq ft)</label>
+                    <input type="number" id="area" name="area" placeholder="e.g. 3000" required step="any">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <input type="number" id="bedrooms" name="bedrooms" placeholder="e.g. 3" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age of House (years)</label>
+                    <input type="number" id="age" name="age" placeholder="e.g. 10" required>
+                </div>
+                
+                <button type="submit" class="btn-predict">Predict Price</button>
+            </form>
+            
+            {% if prediction_text %}
+            <div class="result">
+                <h3>{{ prediction_text }}</h3>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="visuals">
+            <h3>Data Visualization</h3>
+            <img src="{{ url_for('static', filename='plot.png') }}" alt="Model Visualization" class="plot-img">
+        </div>
+    </div>
+</body>
+</html>
